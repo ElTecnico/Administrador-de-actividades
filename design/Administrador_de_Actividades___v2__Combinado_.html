@@ -1,0 +1,2079 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador de Actividades · Pilates Saavedra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bbc0b62ffdb174a1===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#064e3b',
+        'primary-hover': '#075a44',
+        'on-primary': '#ffffff',
+        secondary: '#006a61',
+        neutral: '#f8faf9',
+        accent: '#94a3b8',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        title: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        label: ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-neutral text-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-primary/15 selection:text-primary">
+
+  <!-- TOP APP BAR -->
+  <header class="no-print sticky top-0 z-30 bg-surface/95 border-b border-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 py-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-title-lg shrink-0 shadow-sm">
+            A
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-headline text-title-lg text-on-surface tracking-tight truncate">Administrador de Actividades</h1>
+              <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-label-sm font-semibold">v2.0</span>
+            </div>
+            <p id="studioSubtitle" class="text-label-sm text-on-surface-variant truncate">Pilates Saavedra · Gestión de salas, cupos y cobranzas</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="storageBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Guardado local</span>
+          </span>
+          <button type="button" onclick="openModal(&#39;student&#39;, null)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary text-body-sm font-semibold transition-colors duration-fast">
+            <span class="material-symbols-outlined">person_add</span>
+            <span class="hidden sm:inline">Nuevo alumno</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRIMARY NAVIGATION -->
+      <nav id="mainNav" class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" aria-label="Secciones principales">
+        <!-- Rendered by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="appRoot" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Rendered by JS -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print border-t border-border bg-surface py-4 px-4 text-center text-label-sm text-text-muted">
+    Administrador de Actividades v2.0 · Datos almacenados localmente en tu navegador · Recordá exportar respaldos JSON periódicos.
+  </footer>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modalRoot" class="no-print hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4 overflow-y-auto">
+    <!-- Rendered by JS -->
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastEl" class="no-print hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-body-sm font-medium">
+    <span class="material-symbols-outlined text-success">check_circle</span>
+    <span id="toastMsg">Listo</span>
+  </div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // CONSTANTS & HELPERS
+    // =========================================================================
+    const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    const ATTENDANCE_STATUS = {
+      pending: 'Pendiente',
+      present: 'Presente',
+      recovery: 'Recuperación',
+      excused: 'Ausente c/ aviso',
+      no_show: 'Ausente s/ aviso'
+    };
+
+    const MONTHS_ES = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    const uid = () => 'id_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const normalize = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('es');
+    const formatARS = (n) => '$' + Number(n || 0).toLocaleString('es-AR');
+
+    const dateISO = (d = new Date()) => [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, '0'),
+      String(d.getDate()).padStart(2, '0')
+    ].join('-');
+
+    const monthKeyOf = (d = new Date()) => typeof d === 'string' ? d.slice(0, 7) : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const parseDate = (s) => new Date(s + 'T12:00:00');
+    const dayOf = (s) => DAYS[(parseDate(s).getDay() + 6) % 7] || 'Domingo';
+    const minutesOf = (hhmm) => {
+      const m = /^(\d{2}):(\d{2})$/.exec(hhmm || '');
+      return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+    };
+    const prettyMonth = (ym) => {
+      const [y, m] = ym.split('-').map(Number);
+      return `${MONTHS_ES[(m - 1) % 12]} ${y}`;
+    };
+
+    // =========================================================================
+    // INITIAL SEED DATA (COMBINED FROM BOTH VERSIONS + NEW REQUIREMENTS)
+    // - Sala 1 (Pilates): 7 cupos
+    // - Precios por planes en sala/actividad: 1x, 2x, 3x semana
+    // - Actividades con máximo de veces por semana configurable
+    // - Clases de mañana heredadas + Clases por la tarde Lunes a Jueves (17:00, 18:00, 19:00, 20:00)
+    // - Alumnos con teléfonos de ejemplo, planes y combos personalizados
+    // =========================================================================
+    const OLD_ROSTERS = {
+      'Lunes': {
+        '08:00': ['Lucia', 'Adriana', 'Silvia S.', 'Morena', 'Débora', 'Patricia'],
+        '09:00': ['Mónica', 'Graciela', 'Irma', 'Marcela', 'Clarita', 'Carlos'],
+        '10:00': ['Susana', 'Cecilia', 'Tina', 'Beatriz', 'Patricia G.', 'Ana'],
+        '17:00': ['Camila Rossi', 'Valeria M.'],
+        '18:00': ['Martín Rossi', 'Florencia Peña', 'Carolina']
+      },
+      'Martes': {
+        '09:00': ['Mariela', 'Romina', 'Solana'],
+        '17:00': ['Julieta K.', 'Sofía L.'],
+        '18:00': ['Martín Rossi', 'Lucas B.', 'Nadia P.'],
+        '19:00': ['Valentina R.', 'Elena G.']
+      },
+      'Miércoles': {
+        '08:00': ['Débora', 'Adriana', 'Silvia S.', 'Morena', 'Melisa', 'Patricia'],
+        '09:00': ['Mónica', 'Graciela', 'Marcela', 'Irma', 'Clarita', 'Nelli'],
+        '10:00': ['Patricia G.', 'Beatriz', 'Tina', 'Cecilia', 'Susana', 'Ana'],
+        '17:00': ['Camila Rossi', 'Valeria M.'],
+        '18:00': ['Martín Rossi', 'Florencia Peña', 'Carolina']
+      },
+      'Jueves': {
+        '08:00': ['Alicia', 'Julia', 'Luciana', 'Rosana / Roxana', 'Patricia J.', 'Ale'],
+        '09:00': ['Mariela', 'Cintia', 'Graciela', 'Alejandra', 'Delfina', 'Melisa', 'Romina'],
+        '10:00': ['Norma', 'Grace', 'Ana', 'Lorena', 'Marina'],
+        '11:00': ['Nora', 'Cris', 'Liliana', 'Marta', 'Enrique'],
+        '18:00': ['Julieta K.', 'Lucas B.', 'Nadia P.'],
+        '19:00': ['Valentina R.', 'Elena G.']
+      }
+    };
+
+    function createInitialDB() {
+      const today = new Date();
+      const ym = monthKeyOf(today);
+      const db = {
+        version: 5,
+        settings: {
+          studio: 'Pilates Saavedra',
+          opening: '07:00',
+          closing: '22:00',
+          duration: 60,
+          lauraPhone: '+5491121602742',
+          dueDay: 10,
+          warningHours: 40,
+          simulatedDay: null, // null = fecha real; 9 = simular 40hs antes del día 10; 12 = simular vencido
+          pinCode: ''
+        },
+        rooms: [
+          {
+            id: 'room1',
+            name: 'Sala 1 · Pilates Reformer',
+            capacity: 7, // Requerimiento: 7 cupos configurados
+            defaultActivity: 'act_pilates',
+            active: true,
+            plans: {
+              1: 24000,
+              2: 36000,
+              3: 46000
+            }
+          },
+          {
+            id: 'room2',
+            name: 'Sala 2 · Funcional / Mat',
+            capacity: 10,
+            defaultActivity: 'act_funcional',
+            active: true,
+            plans: {
+              1: 18000,
+              2: 28000,
+              3: 36000,
+              4: 42000
+            }
+          }
+        ],
+        activities: [
+          { id: 'act_pilates', name: 'Pilates Reformer', maxWeekly: 3, active: true },
+          { id: 'act_funcional', name: 'Entrenamiento Funcional', maxWeekly: 4, active: true },
+          { id: 'act_stretching', name: 'Stretching & Postura', maxWeekly: 2, active: true }
+        ],
+        teachers: [
+          { id: 't_laura', name: 'Laura (Coord.)', active: true },
+          { id: 't_profe2', name: 'Profe Mañana / Tarde', active: true }
+        ],
+        customPresets: [
+          { id: 'cp_combo', title: 'Combo Pilates 2x + Stretching 1x', price: 48000 },
+          { id: 'cp_fam', title: 'Plan Familiar / Descuento 15%', price: 30600 },
+          { id: 'cp_libre', title: 'Pase Libre Especial', price: 54000 }
+        ],
+        students: [],
+        templates: [],
+        enrollments: [],
+        sessions: [],
+        overrides: {},
+        bookings: [],
+        attendance: {}, // key: `${sessionKey}|${studentId}` -> { status }
+        monthlyPayments: {} // key: `${ym}|${studentId}` -> { paid: bool, paidAt, method, amount, note }
+      };
+
+      // Crear grilla semanal: Mañanas + Tardes Lunes a Jueves (17:00, 18:00, 19:00, 20:00)
+      const afternoonHours = ['17:00', '18:00', '19:00', '20:00'];
+      const morningByDay = {
+        'Lunes': ['08:00', '09:00', '10:00'],
+        'Martes': ['09:00', '10:00'],
+        'Miércoles': ['08:00', '09:00', '10:00'],
+        'Jueves': ['08:00', '09:00', '10:00', '11:00'],
+        'Viernes': ['08:00', '09:00', '10:00'],
+        'Sábado': ['09:00', '10:00']
+      };
+
+      for (const day of DAYS) {
+        const times = [...(morningByDay[day] || [])];
+        if (['Lunes', 'Martes', 'Miércoles', 'Jueves'].includes(day)) {
+          times.push(...afternoonHours);
+        }
+        for (const time of times) {
+          db.templates.push({
+            id: uid(),
+            day,
+            time,
+            duration: 60,
+            roomId: 'room1',
+            activityId: 'act_pilates',
+            teacherId: 't_laura',
+            shift: minutesOf(time) >= 13 * 60 ? 'Tarde' : 'Mañana',
+            active: true
+          });
+        }
+      }
+
+      // Poblar alumnos e inscripciones desde OLD_ROSTERS
+      const studentByName = new Map();
+      for (const [day, hours] of Object.entries(OLD_ROSTERS)) {
+        for (const [time, names] of Object.entries(hours)) {
+          const tpl = db.templates.find(t => t.day === day && t.time === time && t.roomId === 'room1');
+          if (!tpl) continue;
+          for (const rawName of names) {
+            const key = normalize(rawName);
+            let st = studentByName.get(key);
+            if (!st) {
+              st = {
+                id: uid(),
+                name: rawName,
+                phone: '54911' + String(30000000 + Math.floor(Math.random() * 69999999)),
+                activityId: 'act_pilates',
+                roomId: 'room1',
+                weeklyPlan: 2,
+                isCustomPlan: false,
+                customDescription: '',
+                customPrice: null,
+                active: true,
+                notes: ''
+              };
+              studentByName.set(key, st);
+              db.students.push(st);
+            }
+            if (!db.enrollments.some(e => e.templateId === tpl.id && e.studentId === st.id)) {
+              db.enrollments.push({ templateId: tpl.id, studentId: st.id });
+            }
+          }
+        }
+      }
+
+      // Ajustar frecuencia semanal según inscripciones reales y agregar algunos combos personalizados
+      db.students.forEach((st, idx) => {
+        const count = db.enrollments.filter(e => e.studentId === st.id).length;
+        st.weeklyPlan = Math.min(3, Math.max(1, count || 1));
+
+        // Ejemplos de combos / precios personalizados
+        if (idx === 1 || st.name === 'Martín Rossi') {
+          st.isCustomPlan = true;
+          st.customDescription = 'Combo Pilates 2x + Stretching 1x';
+          st.customPrice = 48000;
+        } else if (st.name === 'Patricia G.') {
+          st.isCustomPlan = true;
+          st.customDescription = 'Plan Familiar / Descuento 15%';
+          st.customPrice = 30600;
+        }
+
+        // Estados iniciales de pago para mostrar claramente el semáforo
+        if (idx % 4 === 0) {
+          // Sin pagar (pendiente / por vencer / vencido según fecha)
+          db.monthlyPayments[`${ym}|${st.id}`] = { paid: false, amount: getStudentFee(db, st), method: '' };
+        } else {
+          db.monthlyPayments[`${ym}|${st.id}`] = {
+            paid: true,
+            paidAt: dateISO(today),
+            method: idx % 2 === 0 ? 'Transferencia MP' : 'Efectivo',
+            amount: getStudentFee(db, st)
+          };
+        }
+      });
+
+      return db;
+    }
+
+    // =========================================================================
+    // STORAGE (IndexedDB + localStorage fallback wrapped in try/catch)
+    // =========================================================================
+    let db = createInitialDB();
+    let activeTab = 'agenda'; // 'agenda' | 'students' | 'payments' | 'export' | 'config'
+    let viewDate = dateISO();
+    let roomFilter = '';
+    let shiftFilter = ''; // '' | 'Mañana' | 'Tarde'
+    let studentFilters = { search: '', traffic: 'all', plan: 'all', status: 'active' };
+    let paymentFilter = { search: '', traffic: 'all' };
+    let selectedMonth = monthKeyOf();
+    let exportFormat = 'pdf';
+    let configUnlocked = true; // Desbloqueado por defecto si no hay PIN; si configura PIN se bloquea
+    let storageMode = 'Memoria';
+
+    function persist() {
+      try {
+        localStorage.setItem('admin_actividades_v2', JSON.stringify(db));
+        storageMode = 'Navegador';
+      } catch (e) {
+        storageMode = 'Vista previa';
+      }
+      updateStorageBadge();
+    }
+
+    function migrateSilentV4() {
+      try {
+        const rawV4 = localStorage.getItem('pilates_saavedra_admin_v4');
+        if (!rawV4) return false;
+        const v4 = JSON.parse(rawV4);
+        if (!v4 || !Array.isArray(v4.students) || v4.students.length === 0) return false;
+        const existingNames = new Set(db.students.map(s => normalize(s.name)));
+        for (const s of v4.students) {
+          if (!s.name || existingNames.has(normalize(s.name))) continue;
+          db.students.push({
+            id: s.id || uid(),
+            name: s.name,
+            phone: s.phone || '',
+            activityId: 'act_pilates',
+            roomId: 'room1',
+            weeklyPlan: 2,
+            isCustomPlan: false,
+            customDescription: '',
+            customPrice: null,
+            active: s.active !== false,
+            notes: s.reference || ''
+          });
+          existingNames.add(normalize(s.name));
+        }
+        if (v4.settings?.lauraPhone) db.settings.lauraPhone = v4.settings.lauraPhone;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem('admin_actividades_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.version >= 5 && Array.isArray(parsed.students)) {
+            db = parsed;
+            storageMode = 'Navegador';
+            if (db.settings.pinCode) configUnlocked = false;
+            return;
+          }
+        }
+      } catch (e) {
+        // Sandboxed srcdoc fallback
+      }
+      // Migración silenciosa automática si existe base v4 en el navegador (sin botón)
+      if (migrateSilentV4()) {
+        persist();
+      } else {
+        storageMode = 'Vista previa';
+      }
+    }
+
+    function updateStorageBadge() {
+      const el = document.getElementById('storageBadge');
+      if (!el) return;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-success"></span><span>${esc(storageMode)}</span>`;
+    }
+
+    // =========================================================================
+    // DOMAIN LOGIC: FEES, TRAFFIC LIGHT (SEMÁFORO), WHATSAPP, SESSIONS
+    // =========================================================================
+    function getRoom(id) { return db.rooms.find(r => r.id === id) || db.rooms[0]; }
+    function getActivity(id) { return db.activities.find(a => a.id === id) || db.activities[0]; }
+    function getTeacher(id) { return db.teachers.find(t => t.id === id) || db.teachers[0]; }
+
+    function getStudentFee(database, st) {
+      if (st.isCustomPlan && Number(st.customPrice) > 0) {
+        return Number(st.customPrice);
+      }
+      const room = database.rooms.find(r => r.id === st.roomId) || database.rooms[0];
+      const act = database.activities.find(a => a.id === st.activityId) || database.activities[0];
+      const maxFreq = Number(act?.maxWeekly || 3);
+      const freq = Math.min(maxFreq, Math.max(1, Number(st.weeklyPlan || 1)));
+      if (room?.plans && room.plans[freq]) return Number(room.plans[freq]);
+      // Fallback proporcional si no hay precio definido para esa frecuencia
+      const base1 = Number(room?.plans?.[1] || 24000);
+      return base1 * freq;
+    }
+
+    function getStudentPlanLabel(st) {
+      if (st.isCustomPlan) {
+        return st.customDescription ? `Personalizado · ${st.customDescription}` : 'Plan Personalizado';
+      }
+      const act = getActivity(st.activityId);
+      return `${act?.name || 'Actividad'} · ${st.weeklyPlan || 1}x/sem`;
+    }
+
+    /**
+     * Semáforo de Pagos:
+     * - Verde: Pagó la cuota del mes seleccionado
+     * - Amarillo: No pagó y faltan <= 40 hs para el día 10 del mes (o día 9-10 antes de vencer)
+     * - Rojo: Vencido (pasó el día 10 del mes y no pagó)
+     * - Gris/Neutro: Pendiente temprano (antes del rango de 40 hs previas al día 10)
+     */
+    function getTrafficLight(st, ym = selectedMonth) {
+      const rec = db.monthlyPayments[`${ym}|${st.id}`];
+      const fee = getStudentFee(db, st);
+      if (rec && rec.paid) {
+        return {
+          code: 'green',
+          label: 'Pagó',
+          detail: rec.paidAt ? `Abonado ${rec.paidAt.slice(5)}` : 'Al día',
+          dotClass: 'bg-success',
+          badgeClass: 'bg-success/10 text-primary border border-success/30',
+          amount: rec.amount || fee
+        };
+      }
+
+      const [y, m] = ym.split('-').map(Number);
+      const dueDay = Number(db.settings.dueDay || 10);
+      const warnHours = Number(db.settings.warningHours || 40);
+      const deadline = new Date(y, m - 1, dueDay, 23, 59, 59);
+
+      let nowRef = new Date();
+      if (db.settings.simulatedDay) {
+        nowRef = new Date(y, m - 1, Number(db.settings.simulatedDay), 12, 0, 0);
+      }
+
+      const hoursLeft = (deadline.getTime() - nowRef.getTime()) / 3600000;
+
+      if (hoursLeft < 0) {
+        const daysOver = Math.max(1, Math.ceil(Math.abs(hoursLeft) / 24));
+        return {
+          code: 'red',
+          label: 'Vencido',
+          detail: `Venció hace ${daysOver}d (día ${dueDay})`,
+          dotClass: 'bg-error',
+          badgeClass: 'bg-error/10 text-error border border-error/30',
+          amount: fee
+        };
+      }
+
+      if (hoursLeft <= warnHours) {
+        const hrs = Math.max(1, Math.round(hoursLeft));
+        return {
+          code: 'yellow',
+          label: `Vence en ${hrs} hs`,
+          detail: `Faltan ≤${warnHours} hs para el día ${dueDay}`,
+          dotClass: 'bg-amber-500',
+          badgeClass: 'bg-amber-50 text-amber-800 border border-amber-300',
+          amount: fee
+        };
+      }
+
+      return {
+        code: 'pending_early',
+        label: 'Pendiente',
+        detail: `Vence el día ${dueDay}`,
+        dotClass: 'bg-amber-400',
+        badgeClass: 'bg-surface-container text-on-surface-variant border border-border',
+        amount: fee
+      };
+    }
+
+    function buildWhatsAppMessage(st, ym = selectedMonth) {
+      const tl = getTrafficLight(st, ym);
+      const monthName = prettyMonth(ym);
+      const amountStr = formatARS(tl.amount);
+      if (tl.code === 'green') {
+        return `Hola ${st.name}! Te confirmamos que registramos tu pago de ${monthName} (${amountStr}) en ${db.settings.studio}. ¡Muchas gracias!`;
+      }
+      if (tl.code === 'yellow') {
+        return `Hola ${st.name}! Te recordamos que faltan menos de ${db.settings.warningHours || 40} hs para el vencimiento del día ${db.settings.dueDay || 10} de tu cuota de ${monthName} (${amountStr}). ¡Cualquier duda avisanos!`;
+      }
+      if (tl.code === 'red') {
+        return `Hola ${st.name}! Te avisamos que tu cuota de ${monthName} (${amountStr}) figura vencida desde el día ${db.settings.dueDay || 10}. Por favor avisanos cuando puedas regularizarla. ¡Gracias!`;
+      }
+      return `Hola ${st.name}! Te recordamos el valor de tu cuota de ${monthName} (${amountStr}) con vencimiento el día ${db.settings.dueDay || 10}. ¡Saludos de ${db.settings.studio}!`;
+    }
+
+    function sendWhatsAppStudent(studentId) {
+      const st = db.students.find(s => s.id === studentId);
+      if (!st) return;
+      const text = encodeURIComponent(buildWhatsAppMessage(st, selectedMonth));
+      const cleanPhone = String(st.phone || '').replace(/[^\d]/g, '');
+      const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast(`Mensaje preparado para ${st.name}`);
+    }
+
+    function sendWhatsAppLaura() {
+      const sessions = getSessionsForDate(viewDate);
+      const lines = [`*${db.settings.studio} · Reporte ${viewDate} (${dayOf(viewDate)})*`];
+      for (const s of sessions) {
+        const ids = getSessionRoster(s);
+        const pres = ids.filter(id => ['present', 'recovery'].includes(getAttendance(s.key, id).status));
+        lines.push(`\n*${s.time} (${getRoom(s.roomId)?.name})*: ${pres.length}/${getRoom(s.roomId)?.capacity || 7} presentes`);
+        for (const id of ids) {
+          const st = db.students.find(x => x.id === id);
+          if (!st) continue;
+          const att = getAttendance(s.key, id).status;
+          const tl = getTrafficLight(st, monthKeyOf(viewDate));
+          const icon = att === 'present' || att === 'recovery' ? '✅' : '⬜';
+          const payIcon = tl.code === 'green' ? '🟢' : tl.code === 'red' ? '🔴' : '🟡';
+          lines.push(`  ${icon} ${st.name} ${payIcon}`);
+        }
+      }
+      const phone = String(db.settings.lauraPhone || '').replace(/[^\d]/g, '');
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Reporte diario listo para Laura');
+    }
+
+    function getSessionsForDate(dateStr) {
+      const day = dayOf(dateStr);
+      const list = [];
+      for (const t of db.templates.filter(x => x.active && x.day === day)) {
+        const key = `${dateStr}|${t.id}`;
+        const ov = db.overrides[key] || {};
+        if (ov.hidden) continue;
+        list.push({ ...t, ...ov, key, date: dateStr, templateId: t.id, oneOff: false });
+      }
+      for (const s of db.sessions.filter(x => x.date === dateStr && !x.hidden)) {
+        list.push({ ...s, key: s.id, templateId: null, oneOff: true });
+      }
+      return list.sort((a, b) => minutesOf(a.time) - minutesOf(b.time));
+    }
+
+    function getSessionRoster(s) {
+      const fixed = s.templateId ? db.enrollments.filter(e => e.templateId === s.templateId).map(e => e.studentId) : [];
+      const extra = db.bookings.filter(b => b.key === s.key).map(b => b.studentId);
+      const excluded = new Set(db.overrides[s.key]?.excluded || []);
+      return [...new Set([...fixed, ...extra])].filter(id => !excluded.has(id) && db.students.some(st => st.id === id));
+    }
+
+    function getAttendance(sessionKey, studentId) {
+      return db.attendance[`${sessionKey}|${studentId}`] || { status: 'pending' };
+    }
+
+    function setAttendanceStatus(sessionKey, studentId, status) {
+      db.attendance[`${sessionKey}|${studentId}`] = { status, updatedAt: new Date().toISOString() };
+      persist();
+      render();
+    }
+
+    function togglePaymentQuick(studentId, ym = selectedMonth) {
+      const st = db.students.find(s => s.id === studentId);
+      if (!st) return;
+      const key = `${ym}|${studentId}`;
+      const cur = db.monthlyPayments[key];
+      if (cur && cur.paid) {
+        const fee = getStudentFee(db, st);
+        db.monthlyPayments[key] = { paid: false, paidAmount: 0, amount: fee, method: '' };
+        showToast(`Pago de ${st.name} marcado como pendiente`);
+        persist();
+        render();
+      } else {
+        openModal('payment', studentId);
+      }
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderNav() {
+      const tabs = [
+        { id: 'agenda', label: 'Agenda y Asistencia', icon: 'calendar_today' },
+        { id: 'students', label: 'Alumnos', icon: 'group' },
+        { id: 'payments', label: 'Informe de Pagos', icon: 'payments' },
+        { id: 'export', label: 'Exportar PDF / Excel', icon: 'download' },
+        { id: 'config', label: configUnlocked ? 'Configuración' : 'Configuración 🔒', icon: 'settings' }
+      ];
+      document.getElementById('mainNav').innerHTML = tabs.map(t => {
+        const active = activeTab === t.id;
+        return `<button type="button" onclick="switchTab('${t.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-body-sm font-semibold whitespace-nowrap transition-colors duration-fast ${active ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container text-on-surface-variant hover:bg-border-subtle hover:text-on-surface'}">
+          <span class="material-symbols-outlined">${t.icon}</span>
+          <span>${esc(t.label)}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function render() {
+      renderNav();
+      const root = document.getElementById('appRoot');
+      if (activeTab === 'agenda') root.innerHTML = renderAgenda();
+      else if (activeTab === 'students') root.innerHTML = renderStudents();
+      else if (activeTab === 'payments') root.innerHTML = renderPayments();
+      else if (activeTab === 'export') root.innerHTML = renderExport();
+      else root.innerHTML = renderConfig();
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 1: AGENDA Y ASISTENCIA
+    // -------------------------------------------------------------------------
+    function renderAgenda() {
+      const all = getSessionsForDate(viewDate);
+      const filtered = all.filter(s => {
+        if (roomFilter && s.roomId !== roomFilter) return false;
+        const isAfternoon = minutesOf(s.time) >= 13 * 60;
+        if (shiftFilter === 'Mañana' && isAfternoon) return false;
+        if (shiftFilter === 'Tarde' && !isAfternoon) return false;
+        return true;
+      });
+
+      const activeSessions = filtered.filter(s => !s.cancelled);
+      let totalCap = 0, totalOcc = 0, totalPresent = 0, totalPaid = 0;
+      const ym = monthKeyOf(viewDate);
+
+      for (const s of activeSessions) {
+        const cap = Number(getRoom(s.roomId)?.capacity || 7);
+        const ids = getSessionRoster(s);
+        totalCap += cap;
+        totalOcc += ids.length;
+        for (const id of ids) {
+          const att = getAttendance(s.key, id);
+          if (att.status === 'present' || att.status === 'recovery') totalPresent++;
+          const st = db.students.find(x => x.id === id);
+          if (st && getTrafficLight(st, ym).code === 'green') totalPaid++;
+        }
+      }
+
+      const dayLabel = dayOf(viewDate);
+      // Quick day selector for the current week
+      const curDate = parseDate(viewDate);
+      const mondayOffset = (curDate.getDay() + 6) % 7;
+      const weekButtons = DAYS.map((d, i) => {
+        const dt = new Date(curDate);
+        dt.setDate(curDate.getDate() - mondayOffset + i);
+        const iso = dateISO(dt);
+        const isSel = iso === viewDate;
+        const hasAfternoon = ['Lunes', 'Martes', 'Miércoles', 'Jueves'].includes(d);
+        return `<button type="button" onclick="setViewDate('${iso}')" class="px-3.5 py-2 rounded-xl border text-left transition-colors duration-fast shrink-0 ${isSel ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-surface text-on-surface border-border hover:bg-surface-dim'}">
+          <div class="text-body-sm font-bold">${d}</div>
+          <div class="text-label-sm ${isSel ? 'text-on-primary/80' : 'text-on-surface-variant'}">${iso.slice(8, 10)}/${iso.slice(5, 7)} ${hasAfternoon ? '· M/T' : '· M'}</div>
+        </button>`;
+      }).join('');
+
+      return `
+        <section class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Agenda y Asistencia · ${esc(dayLabel)}</h2>
+              <p class="text-body-sm text-on-surface-variant">Turnos de mañana y tarde (Lun–Jue) con semáforo de cuota en vivo.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="copyDailyText()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface border border-border hover:bg-surface-dim text-on-surface text-body-sm font-semibold">
+                <span class="material-symbols-outlined">content_copy</span>
+                <span>Copiar reporte</span>
+              </button>
+              <button type="button" onclick="sendWhatsAppLaura()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary text-body-sm font-semibold shadow-sm">
+                <span class="material-symbols-outlined">send</span>
+                <span>Enviar a Laura</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Week Day Selector -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${weekButtons}
+          </div>
+
+          <!-- Filters & Date -->
+          <div class="bg-surface border border-border rounded-xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Fecha exacta</label>
+              <input type="date" value="${viewDate}" onchange="setViewDate(this.value)" class="w-full rounded-lg border-border bg-surface text-body-sm">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Sala</label>
+              <select onchange="roomFilter=this.value;render()" class="w-full rounded-lg border-border bg-surface text-body-sm">
+                <option value="">Todas las salas</option>
+                ${db.rooms.map(r => `<option value="${esc(r.id)}" ${roomFilter === r.id ? 'selected' : ''}>${esc(r.name)} (${r.capacity} cupos)</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Turno</label>
+              <select onchange="shiftFilter=this.value;render()" class="w-full rounded-lg border-border bg-surface text-body-sm">
+                <option value="" ${shiftFilter === '' ? 'selected' : ''}>Mañana y Tarde</option>
+                <option value="Mañana" ${shiftFilter === 'Mañana' ? 'selected' : ''}>Solo Mañana</option>
+                <option value="Tarde" ${shiftFilter === 'Tarde' ? 'selected' : ''}>Solo Tarde (Lun–Jue)</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" onclick="openModal('oneOffSession', null)" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-secondary text-on-primary text-body-sm font-semibold hover:opacity-95">
+                <span class="material-symbols-outlined">add_circle</span>
+                <span>Clase extraordinaria</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-surface border border-border rounded-xl p-4">
+              <div class="text-label-sm text-on-surface-variant font-medium">Clases del día</div>
+              <div class="text-headline-md font-bold text-primary tabular-nums mt-1">${activeSessions.length}</div>
+            </div>
+            <div class="bg-surface border border-border rounded-xl p-4">
+              <div class="text-label-sm text-on-surface-variant font-medium">Cupos ocupados</div>
+              <div class="text-headline-md font-bold text-on-surface tabular-nums mt-1">${totalOcc} <span class="text-body-sm text-text-muted font-normal">/ ${totalCap}</span></div>
+            </div>
+            <div class="bg-surface border border-border rounded-xl p-4">
+              <div class="text-label-sm text-on-surface-variant font-medium">Presentes hoy</div>
+              <div class="text-headline-md font-bold text-primary tabular-nums mt-1">${totalPresent}</div>
+            </div>
+            <div class="bg-surface border border-border rounded-xl p-4 cursor-pointer hover:border-primary/40" onclick="switchTab('payments')">
+              <div class="text-label-sm text-on-surface-variant font-medium">Cuotas al día (🟢)</div>
+              <div class="text-headline-md font-bold text-success tabular-nums mt-1">${totalPaid} <span class="text-body-sm text-text-muted font-normal">/ ${totalOcc}</span></div>
+            </div>
+          </div>
+
+          <!-- Classes Grid -->
+          ${filtered.length === 0 ? `
+            <div class="bg-surface border border-dashed border-border rounded-xl p-10 text-center text-on-surface-variant">
+              No hay clases programadas para este filtro o fecha. Podés crear una clase extraordinaria o configurar horarios semanales.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+              ${filtered.map(s => renderClassCard(s, ym)).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderClassCard(s, ym) {
+      const room = getRoom(s.roomId);
+      const act = getActivity(s.activityId);
+      const cap = Number(room?.capacity || 7);
+      const ids = getSessionRoster(s);
+      const occ = ids.length;
+      const pct = Math.min(100, Math.round((occ / cap) * 100));
+      const isAfternoon = minutesOf(s.time) >= 13 * 60;
+
+      return `
+        <article class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-4 ${s.cancelled ? 'opacity-60' : ''}">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-headline text-title-lg text-on-surface tabular-nums">${esc(s.time)} hs</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-label-sm font-semibold ${isAfternoon ? 'bg-secondary/10 text-secondary' : 'bg-primary/10 text-primary'}">${isAfternoon ? 'Tarde' : 'Mañana'}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-label-sm font-semibold ${occ > cap ? 'bg-error/10 text-error' : occ === cap ? 'bg-amber-50 text-amber-800' : 'bg-surface-container text-on-surface-variant'} tabular-nums">${occ}/${cap} cupos</span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant mt-1">${esc(act?.name)} · ${esc(room?.name)} · ${esc(getTeacher(s.teacherId)?.name)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="bulkMark('${esc(s.key)}', 'present')" class="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-border-subtle text-label-sm font-semibold text-on-surface">Todos</button>
+              <button type="button" onclick="openModal('addBooking', '${esc(s.key)}')" ${occ >= cap ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold disabled:opacity-40">+ Cupo</button>
+            </div>
+          </div>
+
+          <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+            <div class="h-full rounded-full ${occ > cap ? 'bg-error' : 'bg-primary'}" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="divide-y divide-border-subtle flex-1">
+            ${ids.length === 0 ? `<p class="text-body-sm text-text-muted py-4 text-center">Sin alumnos anotados en este turno.</p>` : ids.map(id => {
+              const st = db.students.find(x => x.id === id);
+              if (!st) return '';
+              const att = getAttendance(s.key, id);
+              const tl = getTrafficLight(st, ym);
+              return `
+                <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0 ${tl.dotClass}" title="${esc(tl.label)}"></span>
+                    <button type="button" onclick="openModal('student', '${esc(st.id)}')" class="font-semibold text-body-sm text-on-surface hover:text-primary truncate text-left">${esc(st.name)}</button>
+                    ${st.isCustomPlan ? `<span class="px-1.5 py-0.5 rounded bg-secondary/10 text-secondary text-label-sm font-medium">Combo</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <select onchange="setAttendanceStatus('${esc(s.key)}', '${esc(id)}', this.value)" class="rounded-lg border-border bg-surface-dim text-label-sm py-1 px-2">
+                      ${Object.entries(ATTENDANCE_STATUS).map(([k, v]) => `<option value="${k}" ${att.status === k ? 'selected' : ''}>${v}</option>`).join('')}
+                    </select>
+                    <button type="button" onclick="togglePaymentQuick('${esc(id)}', '${ym}')" class="px-2.5 py-1 rounded-lg text-label-sm font-semibold ${tl.badgeClass}" title="Cambiar estado de pago">
+                      ${tl.label}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 2: ALUMNOS (CON SEMÁFOROS, FILTROS Y BOTÓN WHATSAPP CONTEXTUAL)
+    // -------------------------------------------------------------------------
+    function renderStudents() {
+      const filtered = db.students.filter(st => {
+        if (studentFilters.status === 'active' && !st.active) return false;
+        if (studentFilters.status === 'inactive' && st.active) return false;
+
+        if (studentFilters.search) {
+          const hay = normalize(`${st.name} ${st.customDescription || ''} ${st.phone || ''}`);
+          if (!hay.includes(normalize(studentFilters.search))) return false;
+        }
+
+        const tl = getTrafficLight(st, selectedMonth);
+        if (studentFilters.traffic !== 'all' && tl.code !== studentFilters.traffic) return false;
+
+        if (studentFilters.plan === 'custom' && !st.isCustomPlan) return false;
+        if (['1', '2', '3'].includes(studentFilters.plan) && (st.isCustomPlan || String(st.weeklyPlan) !== studentFilters.plan)) return false;
+
+        return true;
+      }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+      const counts = { green: 0, yellow: 0, red: 0, pending_early: 0 };
+      db.students.filter(s => s.active).forEach(s => {
+        counts[getTrafficLight(s, selectedMonth).code]++;
+      });
+
+      return `
+        <section class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Alumnos y Semáforo de Pagos</h2>
+              <p class="text-body-sm text-on-surface-variant">Filtrá por estado de cuota, plan o combo personalizado y enviá WhatsApp directo según su estado.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1 bg-surface border border-border rounded-lg p-1 text-label-sm">
+                <span class="px-2 text-on-surface-variant font-medium">Simular día:</span>
+                <button type="button" onclick="setSimulatedDay(null)" class="px-2 py-1 rounded ${!db.settings.simulatedDay ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface-variant hover:bg-surface-container'}">Hoy</button>
+                <button type="button" onclick="setSimulatedDay(9)" class="px-2 py-1 rounded ${db.settings.simulatedDay === 9 ? 'bg-amber-500 text-white font-semibold' : 'text-on-surface-variant hover:bg-surface-container'}" title="Faltan ≤40 hs para el día 10">Día 9 (🟡)</button>
+                <button type="button" onclick="setSimulatedDay(12)" class="px-2 py-1 rounded ${db.settings.simulatedDay === 12 ? 'bg-error text-white font-semibold' : 'text-on-surface-variant hover:bg-surface-container'}" title="Pasó el día 10">Día 12 (🔴)</button>
+              </div>
+              <button type="button" onclick="openModal('student', null)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary text-body-sm font-semibold">
+                <span class="material-symbols-outlined">person_add</span>
+                <span>Agregar alumno</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Traffic Light Summary Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-label-sm text-on-surface-variant">Pagó (Verde)</div>
+                <div class="text-headline-md font-bold text-primary tabular-nums">${counts.green}</div>
+              </div>
+              <span class="w-4 h-4 rounded-full bg-success"></span>
+            </div>
+            <div class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-label-sm text-on-surface-variant">Por vencer ≤40h (Amarillo)</div>
+                <div class="text-headline-md font-bold text-amber-700 tabular-nums">${counts.yellow}</div>
+              </div>
+              <span class="w-4 h-4 rounded-full bg-amber-500"></span>
+            </div>
+            <div class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-label-sm text-on-surface-variant">Vencido (Rojo)</div>
+                <div class="text-headline-md font-bold text-error tabular-nums">${counts.red}</div>
+              </div>
+              <span class="w-4 h-4 rounded-full bg-error"></span>
+            </div>
+            <div class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="text-label-sm text-on-surface-variant">Pendiente temprano</div>
+                <div class="text-headline-md font-bold text-on-surface tabular-nums">${counts.pending_early}</div>
+              </div>
+              <span class="w-4 h-4 rounded-full bg-amber-400"></span>
+            </div>
+          </div>
+
+          <!-- Filters Toolbar -->
+          <div class="bg-surface border border-border rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Buscar alumno</label>
+              <input type="text" value="${esc(studentFilters.search)}" oninput="studentFilters.search=this.value;render()" placeholder="Nombre, combo o teléfono..." class="w-full rounded-lg border-border bg-surface text-body-sm">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Semáforo de pago (${prettyMonth(selectedMonth)})</label>
+              <select onchange="studentFilters.traffic=this.value;render()" class="w-full rounded-lg border-border bg-surface text-body-sm">
+                <option value="all" ${studentFilters.traffic === 'all' ? 'selected' : ''}>Todos los estados</option>
+                <option value="green" ${studentFilters.traffic === 'green' ? 'selected' : ''}>🟢 Pagó</option>
+                <option value="yellow" ${studentFilters.traffic === 'yellow' ? 'selected' : ''}>🟡 Faltan ≤40 hs (por vencer)</option>
+                <option value="red" ${studentFilters.traffic === 'red' ? 'selected' : ''}>🔴 Vencido y no pagó</option>
+                <option value="pending_early" ${studentFilters.traffic === 'pending_early' ? 'selected' : ''}>⚪ Pendiente antes del vencimiento</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Plan / Frecuencia</label>
+              <select onchange="studentFilters.plan=this.value;render()" class="w-full rounded-lg border-border bg-surface text-body-sm">
+                <option value="all" ${studentFilters.plan === 'all' ? 'selected' : ''}>Todos los planes</option>
+                <option value="1" ${studentFilters.plan === '1' ? 'selected' : ''}>1 x semana</option>
+                <option value="2" ${studentFilters.plan === '2' ? 'selected' : ''}>2 x semana</option>
+                <option value="3" ${studentFilters.plan === '3' ? 'selected' : ''}>3 x semana</option>
+                <option value="custom" ${studentFilters.plan === 'custom' ? 'selected' : ''}>Personalizados / Combos</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface-variant mb-1">Estado ficha</label>
+              <select onchange="studentFilters.status=this.value;render()" class="w-full rounded-lg border-border bg-surface text-body-sm">
+                <option value="active" ${studentFilters.status === 'active' ? 'selected' : ''}>Solo activos</option>
+                <option value="inactive" ${studentFilters.status === 'inactive' ? 'selected' : ''}>Archivados / Inactivos</option>
+                <option value="all" ${studentFilters.status === 'all' ? 'selected' : ''}>Todos</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Student List -->
+          <div class="bg-surface border border-border rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[760px]">
+                <thead>
+                  <tr class="bg-surface-dim border-b border-border text-label-sm font-semibold text-on-surface-variant">
+                    <th class="py-3 px-4">Alumno</th>
+                    <th class="py-3 px-4">Actividad / Plan</th>
+                    <th class="py-3 px-4">Cuota</th>
+                    <th class="py-3 px-4">Semáforo (${prettyMonth(selectedMonth)})</th>
+                    <th class="py-3 px-4 text-right">Acciones rápidas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle text-body-sm">
+                  ${filtered.length === 0 ? `
+                    <tr><td colspan="5" class="py-10 text-center text-on-surface-variant">No hay alumnos que coincidan con los filtros seleccionados.</td></tr>
+                  ` : filtered.map(st => {
+                    const tl = getTrafficLight(st, selectedMonth);
+                    const fee = getStudentFee(db, st);
+                    const turnCount = db.enrollments.filter(e => e.studentId === st.id).length;
+                    const waLabel = tl.code === 'green' ? 'Confirmar pago' : tl.code === 'red' ? 'Avisar deuda' : 'Recordar venc.';
+                    return `
+                      <tr class="hover:bg-surface-dim/60">
+                        <td class="py-3 px-4">
+                          <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full shrink-0 ${tl.dotClass}"></span>
+                            <div>
+                              <div class="font-semibold text-on-surface">${esc(st.name)}</div>
+                              <div class="text-label-sm text-text-muted">${turnCount} turnos fijos · ${esc(st.phone || 'Sin teléfono')}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-4">
+                          <div class="font-medium text-on-surface">${esc(getStudentPlanLabel(st))}</div>
+                          <div class="text-label-sm text-on-surface-variant">${esc(getRoom(st.roomId)?.name)}</div>
+                        </td>
+                        <td class="py-3 px-4 font-bold text-on-surface tabular-nums">${formatARS(fee)}</td>
+                        <td class="py-3 px-4">
+                          <button type="button" onclick="togglePaymentQuick('${esc(st.id)}', '${selectedMonth}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-semibold ${tl.badgeClass}">
+                            <span class="w-2 h-2 rounded-full ${tl.dotClass}"></span>
+                            <span>${esc(tl.label)}</span>
+                          </button>
+                          <div class="text-label-sm text-text-muted mt-0.5">${esc(tl.detail)}</div>
+                        </td>
+                        <td class="py-3 px-4 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" onclick="sendWhatsAppStudent('${esc(st.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-label-sm font-semibold">
+                              <span class="material-symbols-outlined">chat</span>
+                              <span>${waLabel}</span>
+                            </button>
+                            <button type="button" onclick="openModal('student', '${esc(st.id)}')" class="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-border-subtle text-on-surface text-label-sm font-semibold">
+                              Ficha
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 3: INFORME DE PAGOS
+    // -------------------------------------------------------------------------
+    function renderPayments() {
+      const activeStudents = db.students.filter(s => s.active);
+      let collected = 0, pendingTotal = 0, paidCount = 0, warnCount = 0, overdueCount = 0;
+
+      const rows = activeStudents.map(st => {
+        const tl = getTrafficLight(st, selectedMonth);
+        const fee = tl.amount;
+        if (tl.code === 'green') {
+          collected += fee;
+          paidCount++;
+        } else {
+          pendingTotal += fee;
+          if (tl.code === 'yellow') warnCount++;
+          if (tl.code === 'red') overdueCount++;
+        }
+        return { st, tl, fee };
+      });
+
+      const totalExpected = collected + pendingTotal;
+      const pct = totalExpected > 0 ? Math.round((collected / totalExpected) * 100) : 0;
+
+      const filteredRows = rows.filter(({ st, tl }) => {
+        if (paymentFilter.traffic !== 'all' && tl.code !== paymentFilter.traffic) return false;
+        if (paymentFilter.search && !normalize(st.name).includes(normalize(paymentFilter.search))) return false;
+        return true;
+      });
+
+      return `
+        <section class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Informe de Pagos · ${prettyMonth(selectedMonth)}</h2>
+              <p class="text-body-sm text-on-surface-variant">Control financiero mensual con vencimiento el día ${db.settings.dueDay || 10} y alertas de 40 hs.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="shiftMonth(-1)" class="p-2 rounded-lg bg-surface border border-border hover:bg-surface-dim" aria-label="Mes anterior">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <span class="px-3 py-1.5 rounded-lg bg-surface border border-border font-semibold text-body-sm">${prettyMonth(selectedMonth)}</span>
+              <button type="button" onclick="shiftMonth(1)" class="p-2 rounded-lg bg-surface border border-border hover:bg-surface-dim" aria-label="Mes siguiente">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+              <button type="button" onclick="switchTab('export')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">
+                <span class="material-symbols-outlined">download</span>
+                <span>Exportar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Financial Overview Card -->
+          <div class="bg-surface border border-border rounded-xl p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <span class="text-label-sm font-semibold text-on-surface-variant uppercase">Recaudado</span>
+                <div class="text-headline-lg font-bold text-primary tabular-nums mt-1">${formatARS(collected)}</div>
+                <p class="text-label-sm text-success font-semibold mt-0.5">${paidCount} de ${activeStudents.length} alumnos al día</p>
+              </div>
+              <div>
+                <span class="text-label-sm font-semibold text-on-surface-variant uppercase">Por cobrar</span>
+                <div class="text-headline-lg font-bold text-error tabular-nums mt-1">${formatARS(pendingTotal)}</div>
+                <p class="text-label-sm text-on-surface-variant mt-0.5">${overdueCount} vencidos · ${warnCount} por vencer (≤40h)</p>
+              </div>
+              <div>
+                <span class="text-label-sm font-semibold text-on-surface-variant uppercase">Objetivo mensual</span>
+                <div class="text-headline-lg font-bold text-on-surface tabular-nums mt-1">${formatARS(totalExpected)}</div>
+                <p class="text-label-sm text-on-surface-variant mt-0.5">${pct}% completado</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-label-sm text-on-surface-variant mb-1.5">
+                <span class="font-semibold text-on-surface">Avance de cobranza</span>
+                <span class="tabular-nums font-semibold">${pct}%</span>
+              </div>
+              <div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <input type="text" value="${esc(paymentFilter.search)}" oninput="paymentFilter.search=this.value;render()" placeholder="Buscar alumno en informe..." class="sm:max-w-xs rounded-lg border-border bg-surface text-body-sm">
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                ['all', `Todos (${rows.length})`],
+                ['green', `🟢 Pagados (${paidCount})`],
+                ['yellow', `🟡 Por vencer (${warnCount})`],
+                ['red', `🔴 Vencidos (${overdueCount})`]
+              ].map(([k, lbl]) => `
+                <button type="button" onclick="paymentFilter.traffic='${k}';render()" class="px-3 py-1.5 rounded-lg text-label-sm font-semibold border ${paymentFilter.traffic === k ? 'bg-primary text-on-primary border-primary' : 'bg-surface text-on-surface border-border hover:bg-surface-dim'}">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Payment Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            ${filteredRows.map(({ st, tl, fee }) => `
+              <div class="bg-surface border border-border rounded-xl p-4 flex flex-col justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-3 h-3 rounded-full shrink-0 ${tl.dotClass}"></span>
+                    <div class="min-w-0">
+                      <h4 class="font-semibold text-body-md text-on-surface truncate">${esc(st.name)}</h4>
+                      <p class="text-label-sm text-on-surface-variant truncate">${esc(getStudentPlanLabel(st))}</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-bold text-body-md text-on-surface tabular-nums">${formatARS(fee)}</div>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-label-sm font-semibold ${tl.badgeClass}">${esc(tl.label)}</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
+                  <button type="button" onclick="sendWhatsAppStudent('${esc(st.id)}')" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-label-sm font-semibold">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span>WhatsApp</span>
+                  </button>
+                  <button type="button" onclick="togglePaymentQuick('${esc(st.id)}', '${selectedMonth}')" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg ${tl.code === 'green' ? 'bg-surface-container text-on-surface hover:bg-border-subtle' : 'bg-primary text-on-primary hover:bg-primary-hover'} text-label-sm font-semibold">
+                    <span class="material-symbols-outlined">${tl.code === 'green' ? 'undo' : 'check'}</span>
+                    <span>${tl.code === 'green' ? 'Anular pago' : 'Registrar pago'}</span>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TAB 4: EXPORTAR PDF / EXCEL (CSV)
+    // -------------------------------------------------------------------------
+    function renderExport() {
+      const activeStudents = db.students.filter(s => s.active);
+      let collected = 0, paidCount = 0;
+      activeStudents.forEach(st => {
+        const tl = getTrafficLight(st, selectedMonth);
+        if (tl.code === 'green') { collected += tl.amount; paidCount++; }
+      });
+
+      return `
+        <section class="space-y-6 max-w-4xl mx-auto">
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Exportar Reporte Mensual · ${prettyMonth(selectedMonth)}</h2>
+            <p class="text-body-sm text-on-surface-variant">Generá el reporte en PDF para imprimir/archivar o descargá la planilla Excel (CSV) con todos los alumnos y planes.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button type="button" onclick="exportFormat='pdf';render()" class="text-left p-5 rounded-xl bg-surface border-2 transition-colors ${exportFormat === 'pdf' ? 'border-primary shadow-sm' : 'border-border hover:border-primary/40'}">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-body-md text-on-surface">Documento PDF (Imprimir / Guardar)</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-label-sm font-semibold">Editorial</span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant">Incluye resumen financiero, estado del semáforo por alumno y detalle de planes personalizados.</p>
+            </button>
+
+            <button type="button" onclick="exportFormat='csv';render()" class="text-left p-5 rounded-xl bg-surface border-2 transition-colors ${exportFormat === 'csv' ? 'border-primary shadow-sm' : 'border-border hover:border-primary/40'}">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-body-md text-on-surface">Planilla Excel (.csv)</span>
+                <span class="px-2 py-0.5 rounded-full bgbold">Editorial</span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant">Incluye resumen financiero, estado del semáforo por alumno y detalle de planes personalizados.</p>
+            </button>
+
+            <button type="button" onclick="exportFormat='csv';render()" class="text-left p-5 rounded-xl bg-surface border-2 transition-colors ${exportFormat === 'csv' ? 'border-primary shadow-sm' : 'border-border hover:border-primary/40'}">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-body-md text-on-surface">Planilla Excel (.csv)</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surfac text-on-surface">Configuración del Sistema</h2>
+              <p class="text-body-sm text-on-surface-variant">Salas (cupos y precios 1x/2x/3x), máximo semanal por actividad, combos personalizados y grilla.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-lg bg-surface border border-border hover:bg-surface-dim text-body-sm font-semibold">⬇ Respaldo JSON</button>
+            </div>
+          </div>
+
+          <!-- 1. SALAS, CUPOS Y PRECIOS DE PLANES -->
+          <div class="bg-surface border border-border rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">1. Salas, Cupos y Precios de Planes (1x / 2x / 3x)</h3>
+                <p class="text-body-sm text-on-surface-variant">Configurá los cupos de cada sala y los precios según la cantidad de veces por semana.</p>
+              </div>
+              <button type="button" onclick="openModal('room', null)" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold">+ Nueva sala</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${db.rooms.map(r => {
+                const act = getActivity(r.defaultActivity);
+                const maxFreq = Number(act?.maxWeekly || 3);
+                const pricesHtml = [];
+                for (let f = 1; f <= maxFreq; f++) {
+                  pricesHtml.push(`<span class="px-2.5 py-1 rounded-lg bg-surface-container text-label-sm font-semibold tabular-nums">${f}x/sem: ${formatARS(r.plans?.[f] || 0)}</span>`);
+                }
+                return `
+                  <div class="border border-border rounded-xl p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h4 class="font-bold text-body-md text-on-surface">${esc(r.name)}</h4>
+                        <p class="text-label-sm text-on-surface-variant">${r.capacity} cupos máximos · Actividad base: ${esc(act?.name)}</p>
+                      </div>
+                      <button type="button" onclick="openModal('room', '${esc(r.id)}')" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-border-subtle text-label-sm font-semibold">Editar cupos y precios</button>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">${pricesHtml.join('')}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 2. ACTIVIDADES Y MÁXIMO SEMANAL -->
+          <div class="bg-surface border border-border rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">2. Actividades y Frecuencia Máxima Semanal</h3>
+                <p class="text-body-sm text-on-surface-variant">Cada actividad define cuántas veces por semana se puede elegir como máximo.</p>
+              </div>
+              <button type="button" onclick="openModal('activity', null)" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold">+ Nueva actividad</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${db.activities.map(a => `
+                <div class="border border-border rounded-xl p-4 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-body-sm text-on-surface">${esc(a.name)}</div>
+                    <div class="text-label-sm text-primary font-semibold">Máximo: ${a.maxWeekly}x por semana</div>
+                  </div>
+                  <button type="button" onclick="openModal('activity', '${esc(a.id)}')" class="px-2.5 py-1 rounded-lg bg-surface-container text-label-sm font-semibold">Editar</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 3. PLANES PERSONALIZADOS / COMBOS PREDEFINIDOS -->
+          <div class="bg-surface border border-border rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">3. Combos y Planes Personalizados</h3>
+                <p class="text-body-sm text-on-surface-variant">Plantillas rápidas de combos o precios especiales aplicables en la ficha de cada alumno.</p>
+              </div>
+              <button type="button" onclick="openModal('preset', null)" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold">+ Nuevo combo</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${db.customPresets.map(p => `
+                <div class="border border-border rounded-xl p-4 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-body-sm text-on-surface">${esc(p.title)}</div>
+                    <div class="text-label-sm text-primary font-bold tabular-nums">${formatARS(p.price)}</div>
+                  </div>
+                  <button type="button" onclick="deletePreset('${esc(p.id)}')" class="text-error text-label-sm font-semibold hover:underline">Quitar</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 4. GRILLA SEMANAL (MAÑANA + TARDE LUN-JUE) -->
+          <div class="bg-surface border border-border rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">4. Grilla Semanal (Mañana y Tarde Lun–Jue)</h3>
+                <p class="text-body-sm text-on-surface-variant">${db.templates.length} horarios semanales configurados.</p>
+              </div>
+              <button type="button" onclick="openModal('template', null)" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold">+ Horario semanal</button>
+            </div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto border border-border rounded-lg">
+              <table class="w-full text-left border-collapse text-body-sm">
+                <thead class="bg-surface-dim sticky top-0 border-b border-border text-label-sm text-on-surface-variant">
+                  <tr>
+                    <th class="py-2 px-3">Día</th>
+                    <th class="py-2 px-3">Hora</th>
+                    <th class="py-2 px-3">Turno</th>
+                    <th class="py-2 px-3">Sala</th>
+                    <th class="py-2 px-3">Inscritos</th>
+                    <th class="py-2 px-3 text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle">
+                  ${db.templates.slice().sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || minutesOf(a.time) - minutesOf(b.time)).map(t => {
+                    const count = db.enrollments.filter(e => e.templateId === t.id).length;
+                    const isTarde = minutesOf(t.time) >= 13 * 60;
+                    return `<tr>
+                      <td class="py-2 px-3 font-medium">${esc(t.day)}</td>
+                      <td class="py-2 px-3 tabular-nums font-semibold">${esc(t.time)}</td>
+                      <td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-label-sm ${isTarde ? 'bg-secondary/10 text-secondary' : 'bg-primary/10 text-primary'}">${isTarde ? 'Tarde' : 'Mañana'}</span></td>
+                      <td class="py-2 px-3">${esc(getRoom(t.roomId)?.name)}</td>
+                      <td class="py-2 px-3 tabular-nums">${count}/${getRoom(t.roomId)?.capacity || 7}</td>
+                      <td class="py-2 px-3 text-right"><button type="button" onclick="toggleTemplate('${esc(t.id)}')" class="text-label-sm font-semibold ${t.active ? 'text-primary' : 'text-text-muted'}">${t.active ? 'Activo' : 'Pausado'}</button></td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // MODALS
+    // =========================================================================
+    function openModal(type, id) {
+      const root = document.getElementById('modalRoot');
+      let html = '';
+
+      if (type === 'student') {
+        const st = id ? db.students.find(s => s.id === id) : {
+          id: '', name: '', phone: '', activityId: db.activities[0]?.id, roomId: db.rooms[0]?.id,
+          weeklyPlan: 2, isCustomPlan: false, customDescription: '', customPrice: '', active: true, notes: ''
+        };
+        const act = getActivity(st.activityId);
+        const maxFreq = Number(act?.maxWeekly || 3);
+        const freqOpts = [];
+        for (let i = 1; i <= maxFreq; i++) {
+          freqOpts.push(`<option value="${i}" ${Number(st.weeklyPlan) === i ? 'selected' : ''}>${i} x semana (${formatARS(getRoom(st.roomId)?.plans?.[i] || 0)})</option>`);
+        }
+
+        html = `
+          <div class="bg-surface rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h3 class="font-headline text-title-lg text-on-surface">${st.id ? 'Editar Ficha de Alumno' : 'Nuevo Alumno'}</h3>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="saveStudent(event, '${esc(st.id)}')" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-label-sm font-semibold mb-1">Nombre y Apellido</label>
+                  <input type="text" name="name" value="${esc(st.name)}" required class="w-full rounded-lg border-border text-body-sm">
+                </div>
+                <div>
+                  <label class="block text-label-sm font-semibold mb-1">WhatsApp (con código país)</label>
+                  <input type="tel" name="phone" value="${esc(st.phone)}" placeholder="54911..." class="w-full rounded-lg border-border text-body-sm">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-label-sm font-semibold mb-1">Actividad (define máx/sem)</label>
+                  <select name="activityId" onchange="updateStudentFormFreq(this)" class="w-full rounded-lg border-border text-body-sm">
+                    ${db.activities.map(a => `<option value="${esc(a.id)}" data-max="${a.maxWeekly}" ${st.activityId === a.id ? 'selected' : ''}>${esc(a.name)} (máx ${a.maxWeekly}x/sem)</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-label-sm font-semibold mb-1">Sala</label>
+                  <select name="roomId" class="w-full rounded-lg border-border text-body-sm">
+                    ${db.rooms.map(r => `<option value="${esc(r.id)}" ${st.roomId === r.id ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-label-sm font-semibold mb-1">Plan estándar por frecuencia</label>
+                <select id="studentFreqSelect" name="weeklyPlan" class="w-full rounded-lg border-border text-body-sm">${freqOpts.join('')}</select>
+              </div>
+              <div class="p-3.5 rounded-xl bg-surface-dim border border-border space-y-3">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="chkCustomPlan" name="isCustomPlan" ${st.isCustomPlan ? 'checked' : ''} onchange="document.getElementById('customPlanBox').classList.toggle('hidden', !this.checked)" class="rounded text-primary">
+                  <span class="text-body-sm font-semibold text-on-surface">Personalizar descripción y precio (Combo / Especial)</span>
+                </label>
+                <div id="customPlanBox" class="${st.isCustomPlan ? '' : 'hidden'} space-y-2.5">
+                  <div>
+                    <label class="block text-label-sm text-on-surface-variant mb-1">Aplicar preset de Configuración (opcional)</label>
+                    <select onchange="applyPresetToForm(this.value)" class="w-full rounded-lg border-border text-label-sm">
+                      <option value="">-- Elegir combo predefinido --</option>
+                      ${db.customPresets.map(p => `<option value="${esc(p.id)}">${esc(p.title)} (${formatARS(p.price)})</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" id="inpCustomDesc" name="customDescription" value="${esc(st.customDescription)}" placeholder="Ej: Combo Pilates + Yoga" class="rounded-lg border-border text-body-sm">
+                    <input type="number" id="inpCustomPrice" name="customPrice" value="${esc(st.customPrice || '')}" placeholder="Precio ($)" class="rounded-lg border-border text-body-sm">
+                  </div>
+                </div>
+              </div>
+              <label class="flex items-center gap-2">
+                <input type="checkbox" name="active" ${st.active ? 'checked' : ''} class="rounded text-primary">
+                <span class="text-body-sm">Alumno activo</span>
+              </label>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Guardar ficha</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (type === 'room') {
+        const r = id ? db.rooms.find(x => x.id === id) : { id: '', name: '', capacity: 7, defaultActivity: db.activities[0]?.id, plans: { 1: 24000, 2: 36000, 3: 46000 }, active: true };
+        html = `
+          <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h3 class="font-headline text-title-lg">${r.id ? 'Editar Sala y Precios' : 'Nueva Sala'}</h3>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="saveRoom(event, '${esc(r.id)}')" class="space-y-3">
+              <div><label class="block text-label-sm font-semibold mb-1">Nombre de la sala</label><input name="name" value="${esc(r.name)}" required class="w-full rounded-lg border-border text-body-sm"></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-label-sm font-semibold mb-1">Cupos máximos</label><input type="number" name="capacity" min="1" max="99" value="${r.capacity}" required class="w-full rounded-lg border-border text-body-sm"></div>
+                <div><label class="block text-label-sm font-semalue="${r.plans?.[2] || 36000}" class="w-full rounded-lg border-border text-body-sm"></div>
+                <div><label class="block text-label-sm font-semibold mb-1">3x/sem ($)</label><input type="number" name="p3" value="${r.plans?.[3] || 46000}" class="w-full rounded-lg border-border text-body-sm"></div>
+              </div>
+              <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Guardar</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (type === 'activity') {
+        const a = id ? db.activities.find(x => x.id === id) : { id: '', name: '', maxWeekly: 3, active: true };
+        html = `
+          <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h3 class="font-headline text-title-lg">${a.id ? 'Editar Actividad' : 'Nueva Actividad'}</h3>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="saveActivity(event, '${esc(a.id)}')" class="space-y-3">
+              <div><label class="block text-label-sm font-semibold mb-1">Nombre</label><input name="name" value="${esc(a.name)}" required class="w-full rounded-lg border-border text-body-sm"></div>
+              <div><label class="block text-label-sm font-semibold mb-1">Máximo de veces por semana permitidas</label><input type="number" name="maxWeekly" min="1" max="6" value="${a.maxWeekly}" required class="w-full rounded-lg border-border text-body-sm"></div>
+              <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Guardar</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (type === 'preset') {
+        html = `
+          <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h3 class="font-headline text-title-lg">Nuevo Combo / Plan Personalizado</h3>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="savePreset(event)" class="space-y-3">
+              <div><label class="block text-label-sm font-semibold mb-1">Descripción del combo o plan</label><input name="title" placeholder="Ej: Combo Pilates 2x + Funcional 1x" required class="w-full rounded-lg border-border text-body-sm"></div>
+              <div><label class="block text-label-sm font-semibold mb-1">Precio mensual ($)</label><input type="number" name="price" required class="w-full rounded-lg border-border text-body-sm"></div>
+              <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Guardar combo</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (type === 'addBooking') {
+        html = `
+          <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h3 class="font-headline text-title-lg">Sumar alumno al turno</h3>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="saveBooking(event, '${esc(id)}')" class="space-y-3">
+              <div>
+                <label class="block text-label-sm font-semibold mb-1">Seleccionar alumno</label>
+                <select name="studentId" required class="w-full rounded-lg border-border text-body-sm">
+                  ${db.students.filter(s => s.active).sort((a, b) => a.name.localeCompare(b.name, 'es')).map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Agregar</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (type === 'template' || type === 'oneOffSession') {
+        const isOneOff = type === 'oneOffSession';
+        html = `
+          <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <h3 class="font-headline text-title-lg">${isOneOff ? 'Nueva Clase Extraordinaria' : 'Nuevo Horario Semanal'}</h3>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="saveSchedule(event, ${isOneOff})" class="space-y-3">
+              ${isOneOff ? `<div><label class="block text-label-sm font-semibold mb-1">Fecha</label><input type="date" name="date" value="${viewDate}" required class="w-full rounded-lg border-border text-body-sm"></div>`
+                : `<div><label class="block text-label-sm font-semibold mb-1">Día de la semana</label><select name="day" class="w-full rounded-lg border-border text-body-sm">${DAYS.map(d => `<option value="${d}">${d}</option>`).join('')}</select></div>`}
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-label-sm font-semibold mb-1">Hora (ej: 17:00)</label><input type="time" name="time" value="18:00" required class="w-full rounded-lg border-border text-body-sm"></div>
+                <div><label class="block text-label-sm font-semibold mb-1">Sala</label><select name="roomId" class="w-full rounded-lg border-border text-body-sm">${db.rooms.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>
+              </div>
+              <div><label class="block text-label-sm font-semibold mb-1">Actividad</label><select name="activityId" class="w-full rounded-lg border-border text-body-sm">${db.activities.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></div>
+              <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Crear horario</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (type === 'payment') {
+        const st = db.students.find(s => s.id === id);
+        if (!st) return;
+        const fee = getStudentFee(db, st);
+        const rec = db.monthlyPayments[`${selectedMonth}|${st.id}`] || {};
+        const prevPaid = Number(rec.paidAmount || 0);
+        const suggested = prevPaid > 0 && prevPaid < fee ? fee - prevPaid : fee;
+        html = `
+          <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Registrar Cobro · ${esc(st.name)}</h3>
+                <p class="text-label-sm text-on-surface-variant">${prettyMonth(selectedMonth)} · Cuota total: ${formatARS(fee)}</p>
+              </div>
+              <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form onsubmit="savePayment(event, '${esc(st.id)}')" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-label-sm font-semibold mb-1">Monto recibido ($)</label>
+                  <input type="number" name="amount" min="1" value="${suggested}" required class="w-full rounded-lg border-border text-body-sm tabular-nums">
+                </div>
+                <div>
+                  <label class="block text-label-sm font-semibold mb-1">Medio de pago</label>
+                  <select name="method" class="w-full rounded-lg border-border text-body-sm">
+                    <option value="Transferencia MP">Transferencia MP</option>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Débito / Tarjeta">Débito / Tarjeta</option>
+                  </select>
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-body-sm">
+                <input type="checkbox" name="isPartial" class="rounded text-primary">
+                <span>Es seña / pago parcial (mantiene saldo pendiente)</span>
+              </label>
+              <div class="flex justify-end gap-2 pt-3">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-surface-container text-body-sm font-semibold">Cancelar</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-body-sm font-semibold">Confirmar cobro</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      root.innerHTML = html;
+      root.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalRoot').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ACTIONS & HANDLERS
+    // =========================================================================
+    function switchTab(t) { activeTab = t; render(); }
+    function setViewDate(d) { viewDate = d; render(); }
+    function setSimulatedDay(d) { db.settings.simulatedDay = d; persist(); render(); }
+
+    function shiftMonth(delta) {
+      const [y, m] = selectedMonth.split('-').map(Number);
+      const dt = new Date(y, m - 1 + delta, 1);
+      selectedMonth = monthKeyOf(dt);
+      render();
+    }
+
+    function bulkMark(sessionKey, status) {
+      const s = getSessionsForDate(viewDate).find(x => x.key === sessionKey);
+      if (!s) return;
+      for (const id of getSessionRoster(s)) {
+        db.attendance[`${sessionKey}|${id}`] = { status, updatedAt: new Date().toISOString() };
+      }
+      persist();
+      render();
+      showToast('Asistencia actualizada para todo el turno');
+    }
+
+    function updateStudentFormFreq(sel) {
+      const max = Number(sel.selectedOptions[0]?.dataset?.max || 3);
+      const freqSel = document.getElementById('studentFreqSelect');
+      if (!freqSel) return;
+      let html = '';
+      for (let i = 1; i <= max; i++) {
+        html += `<option value="${i}">${i} x semana</option>`;
+      }
+      freqSel.innerHTML = html;
+    }
+
+    function applyPresetToForm(presetId) {
+      const p = db.customPresets.find(x => x.id === presetId);
+      if (!p) return;
+      document.getElementById('inpCustomDesc').value = p.title;
+      document.getElementById('inpCustomPrice').value = p.price;
+    }
+
+    function saveStudent(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = {
+        id: id || uid(),
+        name: String(fd.get('name')).trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        activityId: fd.get('activityId'),
+        roomId: fd.get('roomId'),
+        weeklyPlan: Number(fd.get('weeklyPlan') || 1),
+        isCustomPlan: fd.get('isCustomPlan') === 'on',
+        customDescription: String(fd.get('customDescription') || '').trim(),
+        customPrice: Number(fd.get('customPrice') || 0) || null,
+        active: fd.get('active') === 'on'
+      };
+      if (id) {
+        const idx = db.students.findIndex(s => s.id === id);
+        if (idx >= 0) db.students[idx] = { ...db.students[idx], ...obj };
+      } else {
+        db.students.push(obj);
+      }
+      persist();
+      closeModal();
+      render();
+      showToast(`Ficha de ${obj.name} guardada`);
+    }
+
+    function saveRoom(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = {
+        id: id || uid(),
+        name: String(fd.get('name')).trim(),
+        capacity: Number(fd.get('capacity') || 7),
+        defaultActivity: fd.get('defaultActivity'),
+        plans: {
+          1: Number(fd.get('p1') || 24000),
+          2: Number(fd.get('p2') || 36000),
+          3: Number(fd.get('p3') || 46000)
+        },
+        active: true
+      };
+      if (id) {
+        const idx = db.rooms.findIndex(r => r.id === id);
+        if (idx >= 0) db.rooms[idx] = { ...db.rooms[idx], ...obj };
+      } else {
+        db.rooms.push(obj);
+      }
+      persist();
+      closeModal();
+      render();
+      showToast('Sala y precios actualizados');
+    }
+
+    function saveActivity(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = {
+        id: id || uid(),
+        name: String(fd.get('name')).trim(),
+        maxWeekly: Math.max(1, Math.min(6, Number(fd.get('maxWeekly') || 3))),
+        active: true
+      };
+      if (id) {
+        const idx = db.activities.findIndex(a => a.id === id);
+        if (idx >= 0) db.activities[idx] = { ...db.activities[idx], ...obj };
+      } else {
+        db.activities.push(obj);
+      }
+      persist();
+      closeModal();
+      render();
+      showToast('Actividad guardada');
+    }
+
+    function savePreset(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      db.customPresets.push({
+        id: uid(),
+        title: String(fd.get('title')).trim(),
+        price: Number(fd.get('price') || 0)
+      });
+      persist();
+      closeModal();
+      render();
+      showToast('Combo agregado');
+    }
+
+    function deletePreset(id) {
+      db.customPresets = db.customPresets.filter(p => p.id !== id);
+      persist();
+      render();
+    }
+
+    function saveBooking(e, sessionKey) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const studentId = fd.get('studentId');
+      const st = db.students.find(s => s.id === studentId);
+      if (st) {
+        const act = getActivity(st.activityId);
+        const maxAct = Number(act?.maxWeekly || 3);
+        const fixedCount = db.enrollments.filter(x => x.studentId === studentId).length;
+        const limit = st.isCustomPlan ? maxAct : Math.min(maxAct, Number(st.weeklyPlan || 1));
+        if (fixedCount >= limit) {
+          showToast(`⚠ ${st.name} ya alcanzó su tope de ${limit}x/semana (${act?.name})`);
+          return;
+        }
+      }
+      if (!db.bookings.some(b => b.key === sessionKey && b.studentId === studentId)) {
+        db.bookings.push({ key: sessionKey, studentId });
+      }
+      persist();
+      closeModal();
+      render();
+      showToast('Alumno agregado al turno');
+    }
+
+    function savePayment(e, studentId) {
+      e.preventDefault();
+      const st = db.students.find(s => s.id === studentId);
+      if (!st) return;
+      const fd = new FormData(e.target);
+      const fee = getStudentFee(db, st);
+      const received = Number(fd.get('amount') || 0);
+      const method = fd.get('method') || 'Efectivo';
+      const isPartial = fd.get('isPartial') === 'on';
+      const key = `${selectedMonth}|${studentId}`;
+      const prev = Number(db.monthlyPayments[key]?.paidAmount || 0);
+      const totalPaid = prev + received;
+      const isFullyPaid = !isPartial && totalPaid >= fee;
+
+      db.monthlyPayments[key] = {
+        paid: isFullyPaid,
+        paidAmount: totalPaid,
+        paidAt: dateISO(),
+        method,
+        amount: fee
+      };
+      persist();
+      closeModal();
+      render();
+      showToast(isFullyPaid ? `Pago completo registrado (${method})` : `Seña de ${formatARS(received)} registrada (${method})`);
+    }
+
+    function saveSchedule(e, isOneOff) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (isOneOff) {
+        db.sessions.push({
+          id: uid(),
+          date: fd.get('date'),
+          time: fd.get('time'),
+          duration: 60,
+          roomId: fd.get('roomId'),
+          activityId: fd.get('activityId'),
+          teacherId: 't_laura'
+        });
+      } else {
+        db.templates.push({
+          id: uid(),
+          day: fd.get('day'),
+          time: fd.get('time'),
+          duration: 60,
+          roomId: fd.get('roomId'),
+          activityId: fd.get('activityId'),
+          teacherId: 't_laura',
+          active: true
+        });
+      }
+      persist();
+      closeModal();
+      render();
+      showToast('Horario creado');
+    }
+
+    function toggleTemplate(id) {
+      const t = db.templates.find(x => x.id === id);
+      if (t) t.active = !t.active;
+      persist();
+      render();
+    }
+
+    function copyDailyText() {
+      const sessions = getSessionsForDate(viewDate);
+      const text = sessions.map(s => {
+        const ids = getSessionRoster(s);
+        const pres = ids.filter(id => ['present', 'recovery'].includes(getAttendance(s.key, id).status));
+        return `${s.time} (${pres.length}/${getRoom(s.roomId)?.capacity || 7}): ` + ids.map(id => db.students.find(x => x.id === id)?.name).join(', ');
+      }).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast('Reporte copiado al portapapeles');
+    }
+
+    function runExport() {
+      if (exportFormat === 'pdf') {
+        window.print();
+        return;
+      }
+      const rows = [['Alumno', 'Teléfono', 'Plan / Descripción', 'Cuota ($)', 'Estado Semáforo']];
+      for (const st of db.students.filter(s => s.active)) {
+        const tl = getTrafficLight(st, selectedMonth);
+        rows.push([st.name, st.phone || '', getStudentPlanLabel(st), tl.amount, tl.label]);
+      }
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reporte-pagos-${selectedMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Planilla CSV descargada');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respaldo-admin-actividades-${dateISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON exportado');
+    }
+
+    function unlockConfig(e) {
+      e.preventDefault();
+      const pin = new FormData(e.target).get('pin');
+      if (pin === db.settings.pinCode) {
+        configUnlocked = true;
+        render();
+      } else {
+        showToast('PIN incorrecto');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // Boot
+    loadStorage();
+    render();
+  </script>
+
+
+letePreset(id) {
+      db.customPresets = db.customPresets.filter(p =&gt; p.id !== id);
+      persist();
+      render();
+    }
+
+    function saveBooking(e, sessionKey) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const studentId = fd.get(&#39;studentId&#39;);
+      if (!db.bookings.some(b =&gt; b.key === sessionKey &amp;&amp; b.studentId === studentId)) {
+        db.bookings.push({ key: sessionKey, studentId });
+      }
+      persist();
+      closeModal();
+      render();
+      showToast(&#39;Alumno agregado al turno&#39;);
+    }
+
+    function saveSchedule(e, isOneOff) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (isOneOff) {
+        db.sessions.push({
+          id: uid(),
+          date: fd.get(&#39;date&#39;),
+          time: fd.get(&#39;time&#39;),
+          duration: 60,
+          roomId: fd.get(&#39;roomId&#39;),
+          activityId: fd.get(&#39;activityId&#39;),
+          teacherId: &#39;t_laura&#39;
+        });
+      } else {
+        db.templates.push({
+          id: uid(),
+          day: fd.get(&#39;day&#39;),
+          time: fd.get(&#39;time&#39;),
+          duration: 60,
+          roomId: fd.get(&#39;roomId&#39;),
+          activityId: fd.get(&#39;activityId&#39;),
+          teacherId: &#39;t_laura&#39;,
+          active: true
+        });
+      }
+      persist();
+      closeModal();
+      render();
+      showToast(&#39;Horario creado&#39;);
+    }
+
+    function toggleTemplate(id) {
+      const t = db.templates.find(x =&gt; x.id === id);
+      if (t) t.active = !t.active;
+      persist();
+      render();
+    }
+
+    function copyDailyText() {
+      const sessions = getSessionsForDate(viewDate);
+      const text = sessions.map(s =&gt; {
+        const ids = getSessionRoster(s);
+        const pres = ids.filter(id =&gt; [&#39;present&#39;, &#39;recovery&#39;].includes(getAttendance(s.key, id).status));
+        return `${s.time} (${pres.length}/${getRoom(s.roomId)?.capacity || 7}): ` + ids.map(id =&gt; db.students.find(x =&gt; x.id === id)?.name).join(&#39;, &#39;);
+      }).join(&#39;\n&#39;);
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() =&gt; {});
+      showToast(&#39;Reporte copiado al portapapeles&#39;);
+    }
+
+    function runExport() {
+      if (exportFormat === &#39;pdf&#39;) {
+        window.print();
+        return;
+      }
+      const rows = [[&#39;Alumno&#39;, &#39;Teléfono&#39;, &#39;Plan / Descripción&#39;, &#39;Cuota ($)&#39;, &#39;Estado Semáforo&#39;]];
+      for (const st of db.students.filter(s =&gt; s.active)) {
+        const tl = getTrafficLight(st, selectedMonth);
+        rows.push([st.name, st.phone || &#39;&#39;, getStudentPlanLabel(st), tl.amount, tl.label]);
+      }
+      const csv = rows.map(r =&gt; r.map(v =&gt; `&#34;${String(v).replace(/&#34;/g, &#39;&#34;&#34;&#39;)}&#34;`).join(&#39;,&#39;)).join(&#39;\n&#39;);
+      const blob = new Blob([csv], { type: &#39;text/csv;charset=utf-8;&#39; });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(&#39;a&#39;);
+      a.href = url;
+      a.download = `reporte-pagos-${selectedMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(&#39;Planilla CSV descargada&#39;);
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: &#39;application/json&#39; });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(&#39;a&#39;);
+      a.href = url;
+      a.download = `respaldo-admin-actividades-${dateISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(&#39;Respaldo JSON exportado&#39;);
+    }
+
+    function unlockConfig(e) {
+      e.preventDefault();
+      const pin = new FormData(e.target).get(&#39;pin&#39;);
+      if (pin === db.settings.pinCode) {
+        configUnlocked = true;
+        render();
+      } else {
+        showToast(&#39;PIN incorrecto&#39;);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(&#39;toastEl&#39;);
+      document.getElementById(&#39;toastMsg&#39;).textContent = msg;
+      el.classList.remove(&#39;hidden&#39;);
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() =&gt; el.classList.add(&#39;hidden&#39;), 3000);
+    }
+
+    // Boot
+    loadStorage();
+    render();
+  
+
+
+(url);
+      showToast(&#39;Respaldo JSON exportado&#39;);
+    }
+
+    function unlockConfig(e) {
+      e.preventDefault();
+      const pin = new FormData(e.target).get(&#39;pin&#39;);
+      if (pin === db.settings.pinCode) {
+        configUnlocked = true;
+        render();
+      } else {
+        showToast(&#39;PIN incorrecto&#39;);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(&#39;toastEl&#39;);
+      document.getElementById(&#39;toastMsg&#39;).textContent = msg;
+      el.classList.remove(&#39;hidden&#39;);
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() =&gt; el.classList.add(&#39;hidden&#39;), 3000);
+    }
+
+    // Boot
+    loadStorage();
+    render();
+  
+
+
+</body></html>

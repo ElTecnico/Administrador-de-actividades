@@ -1,0 +1,6 @@
+{
+  "name": "Actividades",
+  "description": "Administrador de Actividades · Pilates Saavedra: gestión de salas, cupos, turnos, asistencias y cobranzas con semáforo mensual.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

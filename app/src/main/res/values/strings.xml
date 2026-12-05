@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Actividades</string>
+    <string name="header_title">Administrador de Actividades</string>
+    <string name="header_version">v2.0</string>
+    <string name="header_subtitle">Pilates Saavedra · Gestión de salas, cupos y cobranzas</string>
+    <string name="badge_local_storage">Guardado local</string>
+    <string name="action_new_student">Nuevo alumno</string>
+    <string name="nav_agenda">Agenda</string>
+    <string name="nav_students">Alumnos</string>
+    <string name="nav_payments">Pagos</string>
+    <string name="nav_export">Exportar</string>
+    <string name="nav_config">Config</string>
+    <string name="footer_notice">Administrador de Actividades v2.0 · Datos almacenados localmente · Recordá exportar respaldos JSON periódicos.</string>
+</resources>
